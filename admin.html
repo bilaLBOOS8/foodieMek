@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المدير</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="admin-login" id="adminLogin">
+  <div class="card">
+    <h1>تسجيل الدخول</h1>
+    <input type="password" id="adminPassword" placeholder="كلمة المرور" required>
+    <button class="btn btn-primary" id="loginBtn">دخول</button>
+    <div id="loginError" class="error"></div>
+  </div>
+</div>
+
+<div class="admin" id="adminPanel" style="display:none">
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+      
+        <div class="brand-text">
+          <div class="brand-name">لوحة المدير</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="logoutBtn" class="btn btn-outline">خروج</button>
+      </div>
+    </div>
+  </header>
+  <main class="admin-main">
+    <div class="tabs">
+      <button class="tab-btn" data-tab="settings">النصوص والإعدادات</button>
+      <button class="tab-btn" data-tab="menu">الوجبات</button>
+      <button class="tab-btn" data-tab="offers">العروض</button>
+      <button class="tab-btn" data-tab="reviews">التقييمات</button>
+      <button class="tab-btn" data-tab="orders">سجل الطلبات</button>
+    </div>
+
+    <section class="tab" id="tab-settings">
+      <h2>النصوص والإعدادات</h2>
+      <form id="settingsForm" class="form">
+        <input name="brandName" placeholder="اسم العلامة" required>
+        <input name="brandSub" placeholder="وصف قصير" required>
+        <input name="heroTitle" placeholder="عنوان البانر" required>
+        <input name="heroDesc" placeholder="وصف البانر" required>
+        <div class="row"><label>صورة البانر</label><input name="heroImage" type="file" accept="image/*"><img id="heroImagePreview" style="width:80px;height:56px;border-radius:8px;object-fit:cover;margin-inline-start:8px"></div>
+        <input name="whatsappDisplay" placeholder="رقم واتساب للعرض" required>
+        <input name="whatsappNumber" placeholder="رقم واتساب الدولي بدون +" required>
+        <input name="adminPassword" placeholder="تغيير كلمة المرور" required>
+        <textarea name="codPolicyTitle" placeholder="سياسة الدفع" required></textarea>
+        <textarea name="codPolicyDesc" placeholder="تفاصيل السياسة" required></textarea>
+        <button class="btn btn-primary" type="submit">حفظ</button>
+      </form>
+    </section>
+
+    <section class="tab" id="tab-menu" style="display:none">
+      <h2>إدارة الوجبات</h2>
+      <div class="grid" id="adminMenuList"></div>
+      <h3>إضافة وجبة</h3>
+      <form id="addMealForm" class="form">
+        <input name="name" placeholder="اسم الوجبة" required>
+        <input name="price" type="number" placeholder="السعر" required>
+        <input name="desc" placeholder="وصف" required>
+        <div class="row">
+          <label>صورة</label>
+          <input name="image" type="file" accept="image/*">
+        </div>
+        <textarea name="sizes" placeholder="أحجام مفصولة بفاصلة"></textarea>
+        <textarea name="sauces" placeholder="صوص مفصول بفاصلة"></textarea>
+        <textarea name="addons" placeholder="إضافات مفصولة بفاصلة"></textarea>
+        <button class="btn btn-primary" type="submit">إضافة</button>
+      </form>
+    </section>
+
+    <section class="tab" id="tab-offers" style="display:none">
+      <h2>العروض</h2>
+      <div id="offersAdminList" class="grid"></div>
+      <h3>إضافة عرض</h3>
+      <form id="addOfferForm" class="form">
+        <input name="title" placeholder="عنوان العرض" required>
+        <input name="discountPercent" type="number" placeholder="نسبة الخصم %" required>
+        <input name="threshold" type="number" placeholder="حد أدنى للتطبيق (درهم)">
+        <label><input type="checkbox" name="active"> مفعل</label>
+        <button class="btn btn-primary" type="submit">إضافة</button>
+      </form>
+    </section>
+
+    <section class="tab" id="tab-reviews" style="display:none">
+      <h2>التقييمات</h2>
+      <div id="reviewsAdminList" class="grid"></div>
+      <h3>إضافة تقييم</h3>
+      <form id="addReviewForm" class="form">
+        <input name="name" placeholder="الاسم" required>
+        <input name="stars" type="number" min="1" max="5" placeholder="النجوم" required>
+        <input name="image" type="file" accept="image/*">
+        <textarea name="text" placeholder="نص قصير" required></textarea>
+        <button class="btn btn-primary" type="submit">إضافة</button>
+      </form>
+    </section>
+
+    <section class="tab" id="tab-orders" style="display:none">
+      <h2>سجل الطلبات</h2>
+      <div id="ordersLog" class="list"></div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/utils.js" defer></script>
+<script src="assets/admin.js" defer></script>
+</body>
+</html>
+

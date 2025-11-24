@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n-key="siteTitle">فاست فود مكناس</title>
+<meta name="description" content="مطعم وجبات سريعة في مكناس. اطلب الآن والدفع عند الاستلام.">
+<meta property="og:title" content="فاست فود مكناس">
+<meta property="og:description" content="اطلب الآن — التوصيل داخل مكناس — الدفع عند الاستلام">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23ff7b00%22/></svg>">
+<script type="application/ld+json" id="structured-data"></script>
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="logo anim"></div>
+      <div class="brand-text">
+        <div class="brand-name" data-i18n-key="brandName">فاست فود مكناس</div>
+        <div class="brand-sub" data-i18n-key="brandSub">طعم سريع ولذيذ</div>
+      </div>
+    </div>
+    <div class="actions">
+      <a id="whatsappTop" class="btn btn-primary" href="#order" data-i18n-key="ctaWhatsapp">اطلب عبر واتساب</a>
+      <a id="callBtn" class="btn btn-outline" href="tel:+212644100401" data-i18n-key="ctaCall">اتصل</a>
+      <div class="wa-number">0644100401</div>
+      <button id="themeToggle" class="btn btn-outline" aria-label="تبديل الوضع">الوضع الليلي</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <h1 data-i18n-key="heroTitle">اطلب الآن — التوصيل داخل مكناس — الدفع عند الاستلام</h1>
+        <p data-i18n-key="heroDesc">قائمة متنوعة من الطاكوس والبرغر والباني́ني والبيتزا والفريت والمزيد</p>
+        <div class="hero-ctas">
+          <a href="#menu" class="btn btn-primary" data-i18n-key="ctaSeeMenu">استعرض القائمة</a>
+          <a href="#order" class="btn btn-secondary" data-i18n-key="ctaOrderNow">اطلب الآن</a>
+        </div>
+      </div>
+      <div class="hero-image"></div>
+    </div>
+  </section>
+
+  <section id="offers" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n-key="offersTitle">عروض وباقات</h2>
+      <div id="offersList" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n-key="menuTitle">القائمة</h2>
+      <div id="menuGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n-key="reviewsTitle">تقييمات العملاء</h2>
+      <div id="reviewsList" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="order" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n-key="orderTitle">نموذج الطلب</h2>
+      <div id="cartList" class="cart"></div>
+      <form id="orderForm" class="form">
+        <input type="text" name="fullName" placeholder="الاسم الكامل" required>
+        <input type="tel" name="phone" placeholder="رقم الهاتف" required>
+        <input type="text" name="address" placeholder="العنوان التفصيلي" required>
+        <textarea name="note" placeholder="ملاحظات"></textarea>
+        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off">
+        <div class="total">
+          <div><span data-i18n-key="totalLabel">المجموع المتوقع</span> <span id="totalAmount">0</span> <span data-i18n-key="currency">درهم</span></div>
+          <div id="discountLine"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" data-i18n-key="submitOrder">إرسال الطلب عبر واتساب</button>
+        <div id="formError" class="error"></div>
+      </form>
+      <div id="orderConfirm" class="confirm hidden"></div>
+    </div>
+  </section>
+
+  <section id="map" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n-key="mapTitle">موقعنا على الخريطة</h2>
+      <a class="btn btn-outline" id="mapsLink" target="_blank" href="https://www.google.com/maps/search/?api=1&query=MeKNes%2C%20Morocco" data-i18n-key="openMap">افتح الخريطة</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="policy">
+      <div data-i18n-key="codPolicyTitle">الدفع عند الاستلام فقط</div>
+      <div data-i18n-key="codPolicyDesc">يمكنك إلغاء الطلب قبل الإرسال. المرتجعات حسب الحالة.</div>
+    </div>
+    <div class="links">
+      <a href="admin.html" class="admin-link">لوحة المدير</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/utils.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+
